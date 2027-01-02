@@ -1,0 +1,1 @@
+window.MLB_WEEK=null;

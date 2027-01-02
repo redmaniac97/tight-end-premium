@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>TEP Edits</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="../logo-mark.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TEP Edits">
+<meta name="theme-color" content="#101613">
+<style>
+@font-face{font-family:"TEP Head";font-weight:500 800;font-display:swap;src:url(../tep-head.woff2) format("woff2")}
+@font-face{font-family:"TEP Text";font-weight:400 750;font-display:swap;src:url(../tep-text.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#f1f5f2;--card:#fff;--ink:#101613;--line:#c9d3cd;--muted:#55635c;--accent:#0b6e4f;--on:#fff;--soft:#e1efe6;--bad:#a32a1c}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1512;--card:#18201c;--ink:#edf3ef;--line:#34413a;--muted:#a3b1aa;--accent:#9fd9bc;--on:#101613;--soft:#20302a;--bad:#ff9c8e}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "TEP Text",system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+header{background:#101613;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+header div,main{max-width:680px;margin:0 auto}
+h1{font:750 22px/1.2 "TEP Head","Arial Narrow",sans-serif;margin:0}
+h2{font:700 18px/1.2 "TEP Head","Arial Narrow",sans-serif;margin:24px 0 8px}
+main{padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+button,textarea,input{font:inherit;color:inherit}
+textarea,input[type=text]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;display:block}
+textarea{min-height:92px;resize:vertical}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 14px;font-weight:600;cursor:pointer}
+button.p{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button.t{border:0;background:none;color:var(--accent);padding:8px 10px;text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label.l{display:block;font-weight:600;margin:0 0 6px}
+.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1}
+.fine{color:var(--muted);font-size:15px;margin:8px 0 0}.err{color:var(--bad)}
+.site{background:var(--soft);border-radius:12px;padding:12px;margin-bottom:20px}.site button.p{width:100%}
+ul{list-style:none;margin:0;padding:0}
+li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+li .top{display:flex;gap:10px;align-items:flex-start}
+li input[type=checkbox]{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--accent)}
+li .tx{white-space:pre-wrap;overflow-wrap:anywhere;flex:1;min-width:0}
+li.done .tx{color:var(--muted);text-decoration:line-through}
+li .meta{display:flex;align-items:center;margin:2px 0 -6px 34px;color:var(--muted);font-size:14px}li .meta span{flex:1;min-width:0;overflow-wrap:anywhere}
+#say{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));margin:0 auto;max-width:420px;background:#101613;color:#fff;border:1px solid #34413a;border-radius:12px;padding:6px 8px 6px 14px;display:flex;align-items:center;min-height:48px}
+#say span{flex:1}#say button{color:#9fd9bc}
+</style>
+</head>
+<body>
+<header><div><h1>TEP Edits</h1></div></header>
+<main>
+<section class="site">
+  <button class="p" id="open" disabled>Open saved site</button>
+  <p class="fine" id="st" role="status">Checking the saved site…</p>
+  <button class="t" id="up" hidden>Update saved site</button>
+</section>
+<label class="l" for="tx">New edit</label>
+<textarea id="tx" placeholder="What should change?"></textarea>
+<label class="l" for="pg" style="margin-top:10px">Page (optional)</label>
+<input type="text" id="pg" placeholder="Rankings, NBA trade calculator…" autocomplete="off">
+<div class="row"><button class="p" id="add">Save edit</button></div>
+<p class="fine err" id="er" role="alert" hidden></p>
+<h2 id="oh">To do</h2>
+<p class="fine" id="none">No edits yet.</p>
+<ul id="ol"></ul>
+<div class="row" id="send"><button class="p" id="cp">Copy all for Claude</button><button id="sh" hidden>Share</button></div>
+<div id="dw" hidden><h2>Done</h2><ul id="dl"></ul><button class="t" id="cl">Delete done edits</button></div>
+</main>
+<div id="say" role="status" hidden><span></span><button class="t" hidden>Undo</button></div>
+<script src="notes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
